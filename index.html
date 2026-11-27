@@ -40,6 +40,14 @@
       #pricing .pricing-grid-three > .price-card { padding: 26px 20px; }
       #pricing .pricing-grid-three .price-line strong { font-size: 26px; }
     }
+
+    /* 포스터 2장 세로 배치 간격 조정 */
+    .hero-poster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
   </style>
 </head>
 
@@ -128,7 +136,7 @@
     </div>
 
 
-    <!-- 하단 : 포스터 -->
+    <!-- 하단 : 포스터 (post.png + post2.png) -->
     <div class="hero-poster reveal delay-1">
       <img
         src="assets/post.png"
@@ -137,6 +145,14 @@
         role="button"
         tabindex="0"
         aria-label="ATS 숙제 패키지 포스터 크게 보기"
+      />
+      <img
+        src="assets/post2.png"
+        alt="ATS 숙제 패키지 추가 안내"
+        class="poster-preview"
+        role="button"
+        tabindex="0"
+        aria-label="ATS 숙제 패키지 추가 포스터 크게 보기"
       />
     </div>
 
@@ -278,10 +294,10 @@
       <div class="price-line highlight combo-price"><span>주간+야간</span><div class="price-values"><del>420,000원</del><strong>300,000원</strong></div></div>
     </article>
 
-    <!-- 법사 ATS 텃사냥 -->
+    <!-- 법사 ATS 턴사냥 -->
     <article class="price-card reveal delay-2">
       <div class="badge">ATS</div>
-      <h3>법사 ATS 텃사냥</h3>
+      <h3>법사 ATS 턴사냥</h3>
       <p class="price-note">아이템은 본주 귀속입니다.</p>
       <div class="price-line highlight"><span>15일</span><strong>170,000원</strong></div>
       <div class="price-line highlight"><span>30일</span><strong>300,000원</strong></div>
@@ -803,6 +819,7 @@
         <p class="small">
           ※ 클릭하시면 자동으로 연결됩니다.
         </p>
+      </div>
     </section>
   </main>
 
@@ -845,5 +862,32 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    // 두 번째 포스터(post2.png) 클릭 시에도 해당 이미지로 확대 모달이 열리도록 지원
+    document.addEventListener('DOMContentLoaded', () => {
+      const lightbox = document.getElementById('posterLightbox');
+      const lightboxImg = lightbox ? lightbox.querySelector('img') : null;
+      const posters = document.querySelectorAll('.poster-preview');
+
+      if (!lightbox || !lightboxImg || posters.length === 0) return;
+
+      posters.forEach((poster) => {
+        const updateLightboxImage = () => {
+          lightboxImg.src = poster.getAttribute('src');
+          lightboxImg.alt = poster.getAttribute('alt') + ' 확대 이미지';
+          lightbox.classList.add('active');
+          lightbox.setAttribute('aria-hidden', 'false');
+        };
+
+        poster.addEventListener('click', updateLightboxImage);
+        poster.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            updateLightboxImage();
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
